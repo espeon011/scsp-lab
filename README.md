@@ -1,8 +1,8 @@
-# 数理最適化自由帳
+# scsp-lab
 
-数理最適化関連で勉強した内容を Marimo のノートブック形式で `notebooks` 配下にアップロードしています. 
-Marimo の Jupyter Export 機能を使って `.ipynb` 形式で `__marimo__` 配下に Jupyter Notebook に変換されたものが保存されています. 
-更に nbconvert を使って Jupyter Notebook を Markdown に変換したものもアップロードしています. 
+最短共通超配列問題 (Shortest Common Supersequence Problem, SCSP) の解法の実装とベンチマーク.
+
+解法の説明とベンチマーク結果は <https://espeon011.github.io/scsp-lab/> を参照.
 
 ## 使い方
 
@@ -45,12 +45,3 @@ str6: p-----b---de--------------v----dc---------vd---p-----------f--------zs----
 str7: -----------e------n----bc-----------z-f----------j-----tvx--------------e----r------zbr-v---ig---p-----------------l-------e----
 str8: ---------r----x----w-x-----------qk-----r--d-------r--------lc--t------o--------dt--------------mpr----p---x-----------w--d-----
 ```
-
-## Marimo 起動
-
-```shell
-uv run marimo edit --headless --host 0.0.0.0 --sandbox --no-token <ノートブックのパス>
-```
-
-Marimo をリモートマシンで起動している場合,
-表示された IP アドレスをリモートマシンの IP アドレスに変更してブラウザからアクセスする. 
