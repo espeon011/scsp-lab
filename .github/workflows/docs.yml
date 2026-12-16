@@ -36,7 +36,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
       - name: Build documents
-        run: uv run zensical build --clean
+        run: |
+          uv run python scripts/gen_docs.py
+          uv run zensical build --clean
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

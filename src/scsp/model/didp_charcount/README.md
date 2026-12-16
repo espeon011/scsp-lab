@@ -9,7 +9,7 @@
 したがって状態 $(i_1, \dots, i_n)$ における
 
 $$
-\sum_{c \in \Sigma} \max_{j} \\#\\{ l \geq i_j \mid s_j[l] = c \\}
+\sum_{c \in \Sigma} \max_{j} \#\{ l \geq i_j \mid s_j[l] = c \}
 $$
 
 は残りの長さの下界になる.
