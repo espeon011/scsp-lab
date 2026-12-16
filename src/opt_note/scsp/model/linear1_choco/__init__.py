@@ -61,6 +61,7 @@ class Model:
 
         workers: dict[str, list[list[IntVar]]] = {}
         n_workers = threads if threads is not None else 4
+        chocomodels: list[ChocoModel] = []
         for widx in range(n_workers):
             name = f"worker{widx}"
             chocomodel, seqs = build_model(self.instance, name)
@@ -70,6 +71,7 @@ class Model:
             if time_limit is not None:
                 solver.limit_time(f"{time_limit}s")
             portfolio.add_model(chocomodel)
+            chocomodels.append(chocomodel)
             workers[name] = seqs
 
         chocosolution = portfolio.find_best_solution()
@@ -88,12 +90,10 @@ class Model:
             for c, cvar in zip(s, seq)
         }
         self.solution = "".join(placements[pos] for pos in sorted(placements))
-        # choco は探索途中の双対限界を公開していないため,
-        # 最適性が証明されたときのみ設定する.
-        self.best_bound = (
-            float(len(self.solution))
-            if best_model.get_solver().is_objective_optimal()
-            else 0.0
-        )
+        # choco は探索途中の双対限界を公開していないため, 最適性が証明されたときのみ設定する.
+        # 最良解を見つけたワーカーと, 最適性を証明して探索を終えたワーカーは別のことがある.
+        # 証明したワーカーだけが is_objective_optimal() == True になるので全ワーカーを見る.
+        proved = any(m.get_solver().is_objective_optimal() for m in chocomodels)
+        self.best_bound = float(len(self.solution)) if proved else 0.0
 
         return self.solution
