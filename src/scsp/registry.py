@@ -72,9 +72,7 @@ MODELS: dict[str, ModelInfo] = {
     "la_sh": ModelInfo(
         "Look-Ahead Sum-Height", "forward", ("greedy",), references=("ning2005",)
     ),
-    "la_sw": ModelInfo(
-        "Look-Ahead Sum-Height を WMM を元に拡張", "forward", ("greedy",)
-    ),
+    "la_sw": ModelInfo("Look-Ahead Sum-Weight", "forward", ("greedy",)),
     "dr": ModelInfo(
         "Deposition and Reduction", "reduction", ("greedy",), references=("ning2006",)
     ),

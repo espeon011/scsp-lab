@@ -11,8 +11,10 @@ site_dir = "site"
 extra_javascript = ["https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"]
 nav = [
   { "ホーム" = "index.md" },
+  { "解法一覧" = "models/index.md" },
   { "API リファレンス" = "api/index.md" },
 ]
+not_in_nav = "/models/*.md"
 
 [project.theme]
 language = "ja"
@@ -59,3 +61,4 @@ docstring_style = "google"
 show_root_heading = true
 show_source = true
 members_order = "source"
+show_if_no_docstring = true
