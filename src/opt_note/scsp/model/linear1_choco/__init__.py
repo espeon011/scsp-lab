@@ -50,10 +50,9 @@ class Model:
         self,
         time_limit: int | None = 60,
         log: bool = False,
-        # モデルの複製 1 つごとにメモリを消費する.
-        # 最大のインスタンスでは 1 複製あたり 1.7GB 程度になるため 4 に抑えている.
-        threads: int = 4,
         *args,
+        seed: int = 0,
+        threads: int | None = None,
         **kwargs,
     ) -> str | None:
         # 同じモデルの複製を別々の探索戦略で並列に解かせる.
@@ -61,7 +60,8 @@ class Model:
         portfolio.steal_nogoods_on_restarts()
 
         workers: dict[str, list[list[IntVar]]] = {}
-        for widx in range(threads):
+        n_workers = threads if threads is not None else 4
+        for widx in range(n_workers):
             name = f"worker{widx}"
             chocomodel, seqs = build_model(self.instance, name)
             solver = chocomodel.get_solver()

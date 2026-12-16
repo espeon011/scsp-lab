@@ -71,6 +71,8 @@ class Model:
         log: bool = False,
         initial_weights: list[list[int]] | None = None,
         *args,
+        seed: int = 0,
+        threads: int | None = None,
         **kwargs,
     ) -> str | None:
         with hexaly.optimizer.HexalyOptimizer() as hxoptimizer:
@@ -113,6 +115,10 @@ class Model:
             if time_limit is not None:
                 hxparam.time_limit = time_limit
             hxparam.verbosity = 1 if log else 0
+            hxparam.seed = seed
+            if threads is not None:
+                hxparam.nb_threads = threads
+
             hxoptimizer.solve()
 
             assert isinstance(hxoptimizer.solution, hexaly.optimizer.HxSolution)

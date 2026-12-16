@@ -113,7 +113,14 @@ class ScspModel(Protocol):
     best_bound: float
 
     def __init__(self, instance: list[str]): ...
-    def solve(self, time_limit: int | None, log: bool) -> str | None: ...
+    def solve(
+        self,
+        time_limit: int | None,
+        log: bool,
+        *,
+        seed: int = 0,
+        threads: int | None = None,
+    ) -> str | None: ...
 
 
 def bench(
@@ -123,6 +130,8 @@ def bench(
     example_filename: example.ExampleFileName | None = None,
     time_limit: int | None = 60,
     log: bool = False,
+    seed: int = 0,
+    threads: int | None = None,
 ) -> None:
     """
     与えられたモデルで与えられたインスタンスに対して最適化計算をし, 結果情報を出力する.
@@ -162,7 +171,7 @@ def bench(
     model = Model(instance_inner)
 
     start = time.monotonic()
-    solution = model.solve(time_limit=time_limit, log=log)
+    solution = model.solve(time_limit=time_limit, log=log, seed=seed, threads=threads)
     end = time.monotonic()
 
     show(instance_inner)

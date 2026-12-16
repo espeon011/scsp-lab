@@ -17,7 +17,13 @@ class ModelReduction:
     best_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         chars = "".join(sorted(set("".join(self.instance + [self.template]))))
 
@@ -54,7 +60,9 @@ class ModelReduction:
         cpsolver.parameters.log_search_progress = log
         if time_limit is not None:
             cpsolver.parameters.max_time_in_seconds = time_limit
-
+        cpsolver.parameters.random_seed = seed
+        if threads is not None:
+            cpsolver.parameters.num_workers = threads
         status = cpsolver.solve(cpmodel)
 
         self.best_bound = cpsolver.best_objective_bound
@@ -79,13 +87,19 @@ class Model:
     inner_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         template = ModelAlphabet(self.instance).solve()
         if template is None:
             return None
         inner_model = ModelReduction(self.instance, template)
-        inner_model.solve(time_limit, log)
+        inner_model.solve(time_limit, log, seed=seed, threads=threads)
         self.solution = inner_model.solution
         self.inner_bound = inner_model.best_bound
         return self.solution

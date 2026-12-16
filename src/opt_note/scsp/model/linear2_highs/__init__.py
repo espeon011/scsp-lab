@@ -15,12 +15,19 @@ class Model:
     best_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         chars = "".join(sorted(set("".join(self.instance))))
         max_len = sum(len(s) for s in self.instance)
 
         highs = highspy.Highs()
+        highs.setOptionValue("output_flag", log)
 
         # assign[s][c][i]: s 番目の文字列の c 番目の文字が共通超配列の i 番目に対応するか否か
         assign = [[highs.addBinaries(max_len) for c in s] for s in self.instance]
@@ -63,9 +70,12 @@ class Model:
 
         highs.setObjective(obj=sseq_valid.sum(), sense=highspy.ObjSense.kMinimize)
 
-        highs.setOptionValue("output_flag", log)
+        # highs.setOptionValue("output_flag", log) # 上に移動
         if time_limit is not None:
             highs.setOptionValue("time_limit", time_limit)
+        highs.setOptionValue("random_seed", seed)
+        if threads is not None:
+            highs.setOptionValue("threads", threads)
         highs.solve()
 
         info = highs.getInfo()

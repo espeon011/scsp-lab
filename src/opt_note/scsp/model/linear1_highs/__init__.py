@@ -15,9 +15,16 @@ class Model:
     best_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         highs = highspy.Highs()
+        highs.setOptionValue("output_flag", log)
 
         max_len = sum(len(s) for s in self.instance)
         seqs = [
@@ -51,9 +58,12 @@ class Model:
             highs.addConstr(obj >= seq[-1])
         highs.setObjective(obj=obj, sense=highspy.ObjSense.kMinimize)
 
-        highs.setOptionValue("output_flag", log)
+        # highs.setOptionValue("output_flag", log) # 上に移動
         if time_limit is not None:
             highs.setOptionValue("time_limit", time_limit)
+        highs.setOptionValue("random_seed", seed)
+        if threads is not None:
+            highs.setOptionValue("threads", threads)
         highs.solve()
 
         info = highs.getInfo()

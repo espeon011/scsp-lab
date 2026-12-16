@@ -66,6 +66,8 @@ class Model:
         extra_bounds: list[TypeBoundExprFunc] | None = None,
         disable_default_bound: bool = False,
         *args,
+        seed: int = 0,
+        threads: int | None = None,
         **kwargs,
     ) -> str | None:
         chars = sorted(set("".join(self.instance)))
@@ -123,7 +125,10 @@ class Model:
                 dpmodel.add_dual_bound(bound_func(self.instance, dpmodel, index_vars))
 
         dpsolver = didppy.CABS(  # pyrefly: ignore # ty: ignore
-            dpmodel, threads=12, time_limit=time_limit, quiet=(not log)
+            dpmodel,
+            threads=threads if threads is not None else 12,
+            time_limit=time_limit,
+            quiet=(not log),
         )
         didpsolution = dpsolver.search()
 

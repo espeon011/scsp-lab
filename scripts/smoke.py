@@ -25,6 +25,8 @@ def main() -> None:
     parser.add_argument("--instance", default="nucleotide_n005k010.txt")
     parser.add_argument("--time-limit", type=int, default=10)
     parser.add_argument("--log", action="store_true")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--threads", type=int, default=None)
     args = parser.parse_args()
 
     for pkg in SOLVER_PACKAGES:
@@ -44,7 +46,12 @@ def main() -> None:
         start = time.monotonic()
         try:
             model = getattr(scsp.model, name).Model(instance)
-            solution = model.solve(time_limit=args.time_limit, log=args.log)
+            solution = model.solve(
+                time_limit=args.time_limit,
+                log=args.log,
+                seed=args.seed,
+                threads=args.threads,
+            )
             elapsed = time.monotonic() - start
             if solution is None:
                 status = "NO SOLUTION"

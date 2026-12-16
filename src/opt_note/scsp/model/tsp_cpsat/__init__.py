@@ -14,7 +14,13 @@ class Model:
     best_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         cpmodel = cp_model.CpModel()
         cpsolver = cp_model.CpSolver()
@@ -71,6 +77,9 @@ class Model:
         cpsolver.parameters.log_search_progress = log
         if time_limit is not None:
             cpsolver.parameters.max_time_in_seconds = time_limit
+        cpsolver.parameters.random_seed = seed
+        if threads is not None:
+            cpsolver.parameters.num_workers = threads
         status = cpsolver.solve(cpmodel)
 
         self.best_bound = cpsolver.best_objective_bound

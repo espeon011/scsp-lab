@@ -85,6 +85,8 @@ class Model:
         log: bool = False,
         max_strs_per_char: int | None = None,
         *args,
+        seed: int = 0,
+        threads: int | None = None,
         **kwargs,
     ) -> str | None:
         model = ModelDidp(self.instance)
@@ -93,6 +95,8 @@ class Model:
             log,
             extra_bounds=[make_boundexpr_charcount(max_strs_per_char)],
             disable_default_bound=True,
+            seed=seed,
+            threads=threads,
         )
         self.best_bound = model.best_bound
         self.solution = model.solution
