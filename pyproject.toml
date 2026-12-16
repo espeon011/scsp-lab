@@ -6,35 +6,28 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "didppy>=0.11.1",
-    "hexaly>=15.0.20260914",
-    "highspy>=1.15.1",
-    "ortools>=9.15.6755",
+    "hexaly>=15.0.20261203",
+    "highspy>=1.16.1",
+    "ortools>=10.0.0rc1",
     "pychoco>=0.4.0",
-    "pyscipopt>=6.2.1",
+    "pyscipopt>=6.3.0",
 ]
-
-[project.optional-dependencies]
-patchelf = ["patchelf>=0.17"] # for opt-note-fix-highspy
-
-[project.scripts]
-opt-note-fix-highspy = "opt_note.fix_highspy_soname:main"
 
 [dependency-groups]
 dev = [
-    "marimo[recommended]>=0.25.1",
+    "marimo[recommended]>=0.26.1",
     "pdoc>=16.0.0",
     "taskipy>=1.14.1",
 ]
 
 [build-system]
-requires = ["uv_build>=0.12.0,<0.13.0"]
+requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.marimo.runtime]
 pythonpath = ["src"]
 
 [tool.taskipy.tasks]
-fix-highspy = "opt-note-fix-highspy"
 doc = "rm -rf docs && pdoc opt_note --output-directory docs --math --docformat google"
 doc-serve = "pdoc opt_note --math --docformat google --host 0.0.0.0"
 
