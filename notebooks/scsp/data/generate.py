@@ -2,11 +2,11 @@
 # requires-python = ">=3.13"
 # dependencies = [
 #     "nbformat>=5.10.4",
-#     "opt-note[all]",
+#     "scsp-lab[all]",
 # ]
 #
 # [tool.uv.sources]
-# opt-note = { git = "https://github.com/espeon011/opt_note" }
+# scsp-lab = { git = "https://github.com/espeon011/scsp-lab" }
 # ///
 
 import marimo
@@ -19,7 +19,7 @@ with app.setup:
     import string
     import pathlib
     import functools
-    from opt_note import scsp
+    import scsp
 
 
 @app.cell

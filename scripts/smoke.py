@@ -14,7 +14,7 @@ import importlib.metadata
 import time
 import traceback
 
-from opt_note import scsp
+import scsp
 
 SOLVER_PACKAGES = ["ortools", "highspy", "hexaly", "pyscipopt", "pychoco", "didppy"]
 

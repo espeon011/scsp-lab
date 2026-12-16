@@ -2,11 +2,11 @@
 # requires-python = ">=3.13"
 # dependencies = [
 #     "nbformat==5.10.4",
-#     "opt-note[all]",
+#     "scsp-lab[all]",
 # ]
 #
 # [tool.uv.sources]
-# opt-note = { git = "https://github.com/espeon011/opt_note" }
+# scsp-lab = { git = "https://github.com/espeon011/scsp-lab" }
 # ///
 
 import marimo
@@ -15,7 +15,7 @@ __generated_with = "0.24.2"
 app = marimo.App(width="medium", auto_download=["ipynb"])
 
 with app.setup:
-    import opt_note.scsp as scsp
+    import scsp
 
 
 @app.cell

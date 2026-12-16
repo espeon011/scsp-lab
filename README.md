@@ -7,10 +7,11 @@ Marimo の Jupyter Export 機能を使って `.ipynb` 形式で `__marimo__` 配
 ## 使い方
 
 このリポジトリ自体をパッケージとしてインポートすることができます. 
+配布名は `scsp-lab`、import 名は `scsp` です.
 
 ```sh
-uv add "opt-note[all] @ git+https://github.com/espeon011/opt_note"         # 全ソルバー
-uv add "opt-note[cpsat,highs] @ git+https://github.com/espeon011/opt_note" # 必要なものだけ
+uv add "scsp-lab[all] @ git+https://github.com/espeon011/scsp-lab"         # 全ソルバー
+uv add "scsp-lab[cpsat,highs] @ git+https://github.com/espeon011/scsp-lab" # 必要なものだけ
 ```
 
 ソルバーは extras として分かれています. 純 Python のモデル (`alphabet`, `dp`, `mm`, `wmm` など) は extras なしで動きます.
@@ -28,7 +29,7 @@ uv add "opt-note[cpsat,highs] @ git+https://github.com/espeon011/opt_note" # 必
 例えば次のように使用する. 
 
 ```python
->>> import opt_note.scsp as scsp
+>>> import scsp
 >>> instance = scsp.example.load("uniform_q26n008k015-025.txt")
 >>> model = scsp.model.wmm.Model(instance)
 >>> solution = model.solve()
