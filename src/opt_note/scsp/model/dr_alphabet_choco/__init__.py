@@ -62,6 +62,7 @@ class ModelReduction:
 
         workers: dict[str, list[IntVar]] = {}
         n_workers = threads if threads is not None else 8
+        chocomodels: list[ChocoModel] = []
         for widx in range(n_workers):
             name = f"worker{widx}"
             chocomodel, valids = build_model(self.instance, self.template, name)
@@ -71,6 +72,7 @@ class ModelReduction:
             if time_limit is not None:
                 solver.limit_time(f"{time_limit}s")
             portfolio.add_model(chocomodel)
+            chocomodels.append(chocomodel)
             workers[name] = valids
 
         chocosolution = portfolio.find_best_solution()
@@ -88,11 +90,11 @@ class ModelReduction:
             for tc, valid in zip(self.template, workers[best_name])
             if chocosolution.get_int_val(valid) == 1
         )
-        self.best_bound = (
-            float(len(self.solution))
-            if best_model.get_solver().is_objective_optimal()
-            else 0.0
-        )
+        # choco は探索途中の双対限界を公開していないため, 最適性が証明されたときのみ設定する.
+        # 最良解を見つけたワーカーと, 最適性を証明して探索を終えたワーカーは別のことがある.
+        # 証明したワーカーだけが is_objective_optimal() == True になるので全ワーカーを見る.
+        proved = any(m.get_solver().is_objective_optimal() for m in chocomodels)
+        self.best_bound = float(len(self.solution)) if proved else 0.0
 
         return self.solution
 
