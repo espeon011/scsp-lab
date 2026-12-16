@@ -14,4 +14,4 @@ wheels/
 .ipynb_checkpoints/
 cache/
 layouts/
-docs/
+site/

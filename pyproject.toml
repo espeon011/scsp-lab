@@ -19,8 +19,8 @@ all    = ["scsp-lab[cpsat,highs,scip,choco,hexaly,didp]"]
 dev = [
     "scsp-lab[all]",
     "marimo[recommended]>=0.26.1",
-    "pdoc>=16.0.0",
-    "taskipy>=1.14.1",
+    "zensical>=0.1.6",
+    "mkdocstrings-python>=2.0.11",
 ]
 
 [build-system]
@@ -29,13 +29,6 @@ build-backend = "uv_build"
 
 [tool.marimo.runtime]
 pythonpath = ["src"]
-
-[tool.taskipy.tasks]
-doc = "rm -rf docs && pdoc scsp --output-directory docs --math --docformat google"
-doc-serve = "pdoc scsp --math --docformat google --host 0.0.0.0"
-
-[tool.taskipy.settings]
-cwd = "."
 
 [tool.uv.build-backend]
 module-name = "scsp"
