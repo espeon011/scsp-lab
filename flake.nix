@@ -28,6 +28,8 @@
           pkgs.pyrefly
           pkgs.ty
           pkgs.ruff
+          pkgs.just
+          pkgs.just-lsp
         ];
 
         # uv add <パッケージ名> をした後に実行してランタイムエラーになる場合,

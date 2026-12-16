@@ -1,4 +1,4 @@
-name: Build and deploy documents to Pages by pdoc
+name: Build and deploy site
 
 on:
   # Runs on pushes targeting the default branch
@@ -34,15 +34,15 @@ jobs:
         with:
           enable-cache: true
       - name: Install dependencies
-        run: uv sync --locked --all-extras
+        run: uv sync --locked
       - name: Build documents
-        run: uv run task doc
+        run: uv run zensical build --clean
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./docs"
+          path: "./site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
