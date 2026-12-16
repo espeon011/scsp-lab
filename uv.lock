@@ -1220,65 +1220,6 @@ wheels = [
 ]
 
 [[package]]
-name = "opt-note"
-version = "0.1.0"
-source = { editable = "." }
-
-[package.optional-dependencies]
-all = [
-    { name = "didppy" },
-    { name = "hexaly" },
-    { name = "highspy" },
-    { name = "ortools" },
-    { name = "pychoco" },
-    { name = "pyscipopt" },
-]
-choco = [
-    { name = "pychoco" },
-]
-cpsat = [
-    { name = "ortools" },
-]
-didp = [
-    { name = "didppy" },
-]
-hexaly = [
-    { name = "hexaly" },
-]
-highs = [
-    { name = "highspy" },
-]
-scip = [
-    { name = "pyscipopt" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "marimo", extra = ["recommended"] },
-    { name = "pdoc" },
-    { name = "taskipy" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "didppy", marker = "extra == 'didp'", specifier = ">=0.11.1" },
-    { name = "hexaly", marker = "extra == 'hexaly'", specifier = ">=15.0.20261203" },
-    { name = "highspy", marker = "extra == 'highs'", specifier = ">=1.16.1" },
-    { name = "opt-note", extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp"], marker = "extra == 'all'" },
-    { name = "ortools", marker = "extra == 'cpsat'", specifier = ">=10.0.0rc1" },
-    { name = "pychoco", marker = "extra == 'choco'", specifier = ">=0.4.0" },
-    { name = "pyscipopt", marker = "extra == 'scip'", specifier = ">=6.3.0" },
-]
-provides-extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp", "all"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "marimo", extras = ["recommended"], specifier = ">=0.26.1" },
-    { name = "pdoc", specifier = ">=16.0.0" },
-    { name = "taskipy", specifier = ">=1.14.1" },
-]
-
-[[package]]
 name = "ortools"
 version = "10.0.0rc1"
 source = { registry = "https://pypi.org/simple" }
@@ -2147,6 +2088,65 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/4a/3c/dd60b73985aa3fbbb6f65f12eb733ed84b27107f8fd0a4af31e2e480084e/ruff-0.17.7-py3-none-win32.whl", hash = "sha256:d2527c1c60390bea5673730609244654bec120c9360071ea1b1669b95302f884", size = 10071245, upload-time = "2026-12-10T16:23:49.226Z" },
     { url = "https://files.pythonhosted.org/packages/bf/cf/b7bba7a55c40b09c01cff8fe0da5ba57a60b6033274f5c667ad29214d009/ruff-0.17.7-py3-none-win_amd64.whl", hash = "sha256:ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a", size = 10498656, upload-time = "2026-12-10T16:23:51.684Z" },
     { url = "https://files.pythonhosted.org/packages/9c/64/e14116aa82a3e2e5feb818f4f7d5cacc368b27b853726528218934ce5c51/ruff-0.17.7-py3-none-win_arm64.whl", hash = "sha256:cc801abca6532236c7786cb54197dad6b173157af6e4da5b48706e25e2693b9d", size = 9991573, upload-time = "2026-12-10T16:23:54.246Z" },
+]
+
+[[package]]
+name = "scsp-lab"
+version = "0.1.0"
+source = { editable = "." }
+
+[package.optional-dependencies]
+all = [
+    { name = "didppy" },
+    { name = "hexaly" },
+    { name = "highspy" },
+    { name = "ortools" },
+    { name = "pychoco" },
+    { name = "pyscipopt" },
+]
+choco = [
+    { name = "pychoco" },
+]
+cpsat = [
+    { name = "ortools" },
+]
+didp = [
+    { name = "didppy" },
+]
+hexaly = [
+    { name = "hexaly" },
+]
+highs = [
+    { name = "highspy" },
+]
+scip = [
+    { name = "pyscipopt" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "marimo", extra = ["recommended"] },
+    { name = "pdoc" },
+    { name = "taskipy" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "didppy", marker = "extra == 'didp'", specifier = ">=0.11.1" },
+    { name = "hexaly", marker = "extra == 'hexaly'", specifier = ">=15.0.20261203" },
+    { name = "highspy", marker = "extra == 'highs'", specifier = ">=1.16.1" },
+    { name = "ortools", marker = "extra == 'cpsat'", specifier = ">=10.0.0rc1" },
+    { name = "pychoco", marker = "extra == 'choco'", specifier = ">=0.4.0" },
+    { name = "pyscipopt", marker = "extra == 'scip'", specifier = ">=6.3.0" },
+    { name = "scsp-lab", extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp"], marker = "extra == 'all'" },
+]
+provides-extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp", "all"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "marimo", extras = ["recommended"], specifier = ">=0.26.1" },
+    { name = "pdoc", specifier = ">=16.0.0" },
+    { name = "taskipy", specifier = ">=1.14.1" },
 ]
 
 [[package]]

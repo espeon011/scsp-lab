@@ -3,10 +3,10 @@
 # dependencies = [
 #     "didppy==0.10.0",
 #     "nbformat==5.10.4",
-#     "opt-note[all]",
+#     "scsp-lab[all]",
 # ]
 # [tool.uv.sources]
-# opt-note = { git = "https://github.com/espeon011/opt_note" }
+# scsp-lab = { git = "https://github.com/espeon011/scsp-lab" }
 # ///
 
 import marimo
@@ -17,7 +17,7 @@ app = marimo.App(width="medium", auto_download=["ipynb"])
 with app.setup:
     from dataclasses import dataclass
     import didppy
-    import opt_note.scsp as scsp
+    import scsp
 
 
 @app.cell

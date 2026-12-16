@@ -1,7 +1,7 @@
 [project]
-name = "opt-note"
+name = "scsp-lab"
 version = "0.1.0"
-description = "Mathematical optimization study note"
+description = "Shortest Common Supersequence Problem の解法とベンチマーク"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
@@ -13,7 +13,7 @@ scip   = ["pyscipopt>=6.3.0"]
 choco  = ["pychoco>=0.4.0"]
 hexaly = ["hexaly>=15.0.20261203"]
 didp   = ["didppy>=0.11.1"]
-all    = ["opt-note[cpsat,highs,scip,choco,hexaly,didp]"]
+all    = ["scsp-lab[cpsat,highs,scip,choco,hexaly,didp]"]
 
 [dependency-groups]
 dev = [
@@ -30,8 +30,11 @@ build-backend = "uv_build"
 pythonpath = ["src"]
 
 [tool.taskipy.tasks]
-doc = "rm -rf docs && pdoc opt_note --output-directory docs --math --docformat google"
-doc-serve = "pdoc opt_note --math --docformat google --host 0.0.0.0"
+doc = "rm -rf docs && pdoc scsp --output-directory docs --math --docformat google"
+doc-serve = "pdoc scsp --math --docformat google --host 0.0.0.0"
 
 [tool.taskipy.settings]
 cwd = "."
+
+[tool.uv.build-backend]
+module-name = "scsp"

@@ -95,7 +95,7 @@ def __getattr__(name: str) -> ModuleType:
             raise
         raise ModuleNotFoundError(
             f"モデル {name!r} には {root} が必要です. "
-            f"opt-note[{extra}] をインストールしてください.",
+            f"scsp-lab[{extra}] をインストールしてください.",
             name=e.name,
         ) from e
 

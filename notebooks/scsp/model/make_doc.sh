@@ -23,7 +23,7 @@ merge_md_py() {
 }
 
 # Main processing
-SOURCE_DIR="../../../src/opt_note/scsp/model"
+SOURCE_DIR="../../../src/scsp/model"
 
 # Search for directories under SOURCE_DIR (excluding __pycache__)
 for dir in "$SOURCE_DIR"/*; do
