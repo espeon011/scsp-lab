@@ -2,7 +2,7 @@
 # requires-python = ">=3.13"
 # dependencies = [
 #     "nbformat>=5.10.4",
-#     "opt-note",
+#     "opt-note[all]",
 # ]
 #
 # [tool.uv.sources]

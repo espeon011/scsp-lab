@@ -8,9 +8,22 @@ Marimo の Jupyter Export 機能を使って `.ipynb` 形式で `__marimo__` 配
 
 このリポジトリ自体をパッケージとしてインポートすることができます. 
 
-```shell
-uv add "opt_note @ git+https://github.com/espeon011/opt_note"
+```sh
+uv add "opt-note[all] @ git+https://github.com/espeon011/opt_note"         # 全ソルバー
+uv add "opt-note[cpsat,highs] @ git+https://github.com/espeon011/opt_note" # 必要なものだけ
 ```
+
+ソルバーは extras として分かれています. 純 Python のモデル (`alphabet`, `dp`, `mm`, `wmm` など) は extras なしで動きます.
+
+| extra | ソルバー | 使うモデル |
+| --- | --- | --- |
+| `cpsat` | OR-Tools CP-SAT | `*_cpsat` |
+| `highs` | HiGHS | `*_highs` |
+| `scip` | SCIP | `*_scip` |
+| `choco` | Choco | `*_choco` |
+| `hexaly` | Hexaly (要ライセンス) | `*_hexaly`, `wmm_hexaly_init` |
+| `didp` | DIDPPy | `didp`, `didp_*` |
+| `all` | 上記すべて | |
 
 例えば次のように使用する. 
 

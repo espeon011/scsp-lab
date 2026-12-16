@@ -1223,12 +1223,32 @@ wheels = [
 name = "opt-note"
 version = "0.1.0"
 source = { editable = "." }
-dependencies = [
+
+[package.optional-dependencies]
+all = [
     { name = "didppy" },
     { name = "hexaly" },
     { name = "highspy" },
     { name = "ortools" },
     { name = "pychoco" },
+    { name = "pyscipopt" },
+]
+choco = [
+    { name = "pychoco" },
+]
+cpsat = [
+    { name = "ortools" },
+]
+didp = [
+    { name = "didppy" },
+]
+hexaly = [
+    { name = "hexaly" },
+]
+highs = [
+    { name = "highspy" },
+]
+scip = [
     { name = "pyscipopt" },
 ]
 
@@ -1241,13 +1261,15 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "didppy", specifier = ">=0.11.1" },
-    { name = "hexaly", specifier = ">=15.0.20261203" },
-    { name = "highspy", specifier = ">=1.16.1" },
-    { name = "ortools", specifier = ">=10.0.0rc1" },
-    { name = "pychoco", specifier = ">=0.4.0" },
-    { name = "pyscipopt", specifier = ">=6.3.0" },
+    { name = "didppy", marker = "extra == 'didp'", specifier = ">=0.11.1" },
+    { name = "hexaly", marker = "extra == 'hexaly'", specifier = ">=15.0.20261203" },
+    { name = "highspy", marker = "extra == 'highs'", specifier = ">=1.16.1" },
+    { name = "opt-note", extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp"], marker = "extra == 'all'" },
+    { name = "ortools", marker = "extra == 'cpsat'", specifier = ">=10.0.0rc1" },
+    { name = "pychoco", marker = "extra == 'choco'", specifier = ">=0.4.0" },
+    { name = "pyscipopt", marker = "extra == 'scip'", specifier = ">=6.3.0" },
 ]
+provides-extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp", "all"]
 
 [package.metadata.requires-dev]
 dev = [

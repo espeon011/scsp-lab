@@ -3,7 +3,7 @@
 # dependencies = [
 #     "didppy==0.10.0",
 #     "nbformat==5.10.4",
-#     "opt-note",
+#     "opt-note[all]",
 # ]
 # [tool.uv.sources]
 # opt-note = { git = "https://github.com/espeon011/opt_note" }

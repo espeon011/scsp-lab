@@ -34,7 +34,7 @@ jobs:
         with:
           enable-cache: true
       - name: Install dependencies
-        run: uv sync --locked
+        run: uv sync --locked --all-extras
       - name: Build documents
         run: uv run task doc
       - name: Setup Pages

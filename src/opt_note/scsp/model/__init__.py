@@ -72,10 +72,32 @@ __all__ = [
 ]
 
 
+# モデルが import するソルバーと, それを入れる extra の対応.
+_SOLVER_EXTRAS = {
+    "ortools": "cpsat",
+    "highspy": "highs",
+    "pyscipopt": "scip",
+    "pychoco": "choco",
+    "hexaly": "hexaly",
+    "didppy": "didp",
+}
+
+
 def __getattr__(name: str) -> ModuleType:
     if name not in __all__:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    return importlib.import_module(f".{name}", __name__)
+    try:
+        return importlib.import_module(f".{name}", __name__)
+    except ModuleNotFoundError as e:
+        root = (e.name or "").split(".")[0]
+        extra = _SOLVER_EXTRAS.get(root)
+        if extra is None:
+            raise
+        raise ModuleNotFoundError(
+            f"モデル {name!r} には {root} が必要です. "
+            f"opt-note[{extra}] をインストールしてください.",
+            name=e.name,
+        ) from e
 
 
 def __dir__() -> list[str]:
