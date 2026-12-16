@@ -6,7 +6,7 @@ import os
 import time
 from typing import Protocol
 
-from .. import example
+from . import example
 
 
 def parse(filename: str | os.PathLike) -> list[str]:

@@ -15,6 +15,7 @@ import time
 import traceback
 
 import scsp
+from scsp import registry
 
 SOLVER_PACKAGES = ["ortools", "highspy", "hexaly", "pyscipopt", "pychoco", "didppy"]
 
@@ -36,6 +37,9 @@ def main() -> None:
             print(f"{pkg:10s} (not installed)")
     print()
 
+    mismatch = set(scsp.model.__all__) ^ set(registry.MODELS)
+    if mismatch:
+        raise SystemExit(f"registry と model の一覧が一致しません: {sorted(mismatch)}")
     names = args.models or scsp.model.__all__
     instance = scsp.example.load(args.instance)
     print(f"instance: {args.instance} ({len(instance)} strings)\n")
@@ -43,6 +47,9 @@ def main() -> None:
     results = []
     for name in names:
         print(f"=== {name} ===", flush=True)
+        if not registry.is_available(name):
+            results.append((name, "SKIP", None, None, 0.0))
+            continue
         start = time.monotonic()
         try:
             model = getattr(scsp.model, name).Model(instance)
@@ -73,7 +80,7 @@ def main() -> None:
             f"{name:20s} {status:12s} {length or '-'!s:>6s} {bound_str:>8s} {elapsed:6.1f}s"
         )
 
-    failed = [r[0] for r in results if r[1] != "OK"]
+    failed = [r[0] for r in results if r[1] not in {"OK", "SKIP"}]
     if failed:
         raise SystemExit(f"\n失敗: {', '.join(failed)}")
     print("\nすべて OK")

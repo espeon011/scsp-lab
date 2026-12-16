@@ -6,6 +6,8 @@ import importlib
 from types import ModuleType
 from typing import TYPE_CHECKING
 
+from ..registry import EXTRA_MODULES
+
 if TYPE_CHECKING:
     from . import (
         alphabet,
@@ -72,15 +74,8 @@ __all__ = [
 ]
 
 
-# モデルが import するソルバーと, それを入れる extra の対応.
-_SOLVER_EXTRAS = {
-    "ortools": "cpsat",
-    "highspy": "highs",
-    "pyscipopt": "scip",
-    "pychoco": "choco",
-    "hexaly": "hexaly",
-    "didppy": "didp",
-}
+# ソルバーの import 名から, それを入れる extra を引く.
+_SOLVER_EXTRAS = {module: extra for extra, module in EXTRA_MODULES.items()}
 
 
 def __getattr__(name: str) -> ModuleType:
