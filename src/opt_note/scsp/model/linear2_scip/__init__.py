@@ -14,7 +14,13 @@ class Model:
     best_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         chars = "".join(sorted(set("".join(self.instance))))
         max_len = sum(len(s) for s in self.instance)
@@ -80,6 +86,7 @@ class Model:
             scip.setParam("limits/time", time_limit)
         if not log:
             scip.hideOutput()
+        scip.setParam("randomization/randomseedshift", seed)
         scip.optimize()
 
         self.best_bound = scip.getDualbound()

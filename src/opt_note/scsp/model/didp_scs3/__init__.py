@@ -89,7 +89,13 @@ class Model:
     best_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         model = ModelDidp(self.instance)
         model.solve(
@@ -97,6 +103,8 @@ class Model:
             log,
             extra_bounds=[boundexpr_scs3len],
             disable_default_bound=True,
+            seed=seed,
+            threads=threads,
         )
         self.best_bound = model.best_bound
         self.solution = model.solution

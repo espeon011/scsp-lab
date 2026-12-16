@@ -51,8 +51,9 @@ class ModelReduction:
         self,
         time_limit: int | None = 60,
         log: bool = False,
-        threads: int = 8,
         *args,
+        seed: int = 0,
+        threads: int | None = None,
         **kwargs,
     ) -> str | None:
         # 同じモデルの複製を別々の探索戦略で並列に解かせる.
@@ -60,7 +61,8 @@ class ModelReduction:
         portfolio.steal_nogoods_on_restarts()
 
         workers: dict[str, list[IntVar]] = {}
-        for widx in range(threads):
+        n_workers = threads if threads is not None else 8
+        for widx in range(n_workers):
             name = f"worker{widx}"
             chocomodel, valids = build_model(self.instance, self.template, name)
             solver = chocomodel.get_solver()
@@ -103,13 +105,19 @@ class Model:
     inner_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         template = ModelAlphabet(self.instance).solve()
         if template is None:
             return None
         inner_model = ModelReduction(self.instance, template)
-        inner_model.solve(time_limit, log)
+        inner_model.solve(time_limit, log, seed=seed, threads=threads)
         self.solution = inner_model.solution
         self.inner_bound = inner_model.best_bound
         return self.solution

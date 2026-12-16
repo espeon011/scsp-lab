@@ -16,7 +16,13 @@ class Model:
     inner_bound: float = 0.0
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *_args, **_kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *_args,
+        seed: int = 0,
+        threads: int | None = None,
+        **_kwargs,
     ) -> str | None:
         with hexaly.optimizer.HexalyOptimizer() as hxoptimizer:
             assert isinstance(hxoptimizer.model, hexaly.optimizer.HxModel)
@@ -56,6 +62,9 @@ class Model:
             if time_limit is not None:
                 hxparam.time_limit = time_limit
             hxparam.verbosity = 1 if log else 0
+            hxparam.seed = seed
+            if threads is not None:
+                hxparam.nb_threads = threads
 
             hxoptimizer.solve()
 

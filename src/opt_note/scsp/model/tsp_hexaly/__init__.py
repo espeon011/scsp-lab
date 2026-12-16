@@ -37,7 +37,13 @@ class Model:
         return solution
 
     def solve(
-        self, time_limit: int | None = 60, log: bool = False, *args, **kwargs
+        self,
+        time_limit: int | None = 60,
+        log: bool = False,
+        *args,
+        seed: int = 0,
+        threads: int | None = None,
+        **kwargs,
     ) -> str | None:
         cost_table = [
             [
@@ -82,6 +88,9 @@ class Model:
             if time_limit is not None:
                 hxparam.time_limit = time_limit
             hxparam.verbosity = 1 if log else 0
+            hxparam.seed = seed
+            if threads is not None:
+                hxparam.nb_threads = threads
 
             hxoptimizer.solve()
 
