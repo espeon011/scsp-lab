@@ -2127,6 +2127,7 @@ scip = [
 dev = [
     { name = "marimo", extra = ["recommended"] },
     { name = "pdoc" },
+    { name = "scsp-lab", extra = ["all"] },
     { name = "taskipy" },
 ]
 
@@ -2146,6 +2147,7 @@ provides-extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp", "all"]
 dev = [
     { name = "marimo", extras = ["recommended"], specifier = ">=0.26.1" },
     { name = "pdoc", specifier = ">=16.0.0" },
+    { name = "scsp-lab", extras = ["all"] },
     { name = "taskipy", specifier = ">=1.14.1" },
 ]
 
