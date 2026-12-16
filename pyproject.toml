@@ -4,14 +4,16 @@ version = "0.1.0"
 description = "Mathematical optimization study note"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = [
-    "didppy>=0.11.1",
-    "hexaly>=15.0.20261203",
-    "highspy>=1.16.1",
-    "ortools>=10.0.0rc1",
-    "pychoco>=0.4.0",
-    "pyscipopt>=6.3.0",
-]
+dependencies = []
+
+[project.optional-dependencies]
+cpsat  = ["ortools>=10.0.0rc1"]
+highs  = ["highspy>=1.16.1"]
+scip   = ["pyscipopt>=6.3.0"]
+choco  = ["pychoco>=0.4.0"]
+hexaly = ["hexaly>=15.0.20261203"]
+didp   = ["didppy>=0.11.1"]
+all    = ["opt-note[cpsat,highs,scip,choco,hexaly,didp]"]
 
 [dependency-groups]
 dev = [

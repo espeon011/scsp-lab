@@ -3,7 +3,7 @@
 # dependencies = [
 #     "marimo>=0.25.1",
 #     "nbformat==5.10.4",
-#     "opt-note",
+#     "opt-note[all]",
 # ]
 #
 # [tool.uv.sources]
