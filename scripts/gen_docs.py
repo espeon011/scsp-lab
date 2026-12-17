@@ -103,8 +103,9 @@ def model_page(name: str) -> str:
         f"- 厳密: {'はい' if info.exact else 'いいえ'}",
         f"- 確率的: {'はい' if info.stochastic else 'いいえ'}",
     ]
-    if info.extra:
-        meta.append(f'- インストール: `uv add "scsp-lab[{info.extra}] @ git+{REPO}"`')
+    if info.extras:
+        extras = ",".join(info.extras)
+        meta.append(f'- インストール: `uv add "scsp-lab[{extras}] @ git+{REPO}"`')
     if info.references:
         meta += ["", "## 文献", ""]
         meta += [f"- {registry.REFERENCES[key]}" for key in info.references]

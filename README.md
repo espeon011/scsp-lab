@@ -24,6 +24,7 @@ uv add "scsp-lab[cpsat,highs] @ git+https://github.com/espeon011/scsp-lab" # 必
 | `choco` | Choco | `*_choco` |
 | `hexaly` | Hexaly (要ライセンス) | `*_hexaly`, `wmm_hexaly_init` |
 | `didp` | DIDPPy | `didp`, `didp_*` |
+| `numba` | (ソルバーではなく高速化用) Numba | `wmm_hexaly_numba*` (`hexaly` と併用) |
 | `all` | 上記すべて | |
 
 例えば次のように使用する. 

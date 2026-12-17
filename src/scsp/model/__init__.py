@@ -39,6 +39,8 @@ if TYPE_CHECKING:
         wmm,
         wmm_hexaly,
         wmm_hexaly_init,
+        wmm_hexaly_numba,
+        wmm_hexaly_numba_init,
     )
 
 __all__ = [
@@ -71,6 +73,8 @@ __all__ = [
     "wmm",
     "wmm_hexaly",
     "wmm_hexaly_init",
+    "wmm_hexaly_numba",
+    "wmm_hexaly_numba_init",
 ]
 
 
