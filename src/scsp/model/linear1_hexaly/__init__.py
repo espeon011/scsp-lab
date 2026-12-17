@@ -70,8 +70,7 @@ class Model:
                 hexaly.optimizer.HxSolutionStatus.FEASIBLE,
             }:
                 placements = {
-                    # pyrefly: ignore # ty: ignore
-                    int(cvar.value): c
+                    cvar.int_value: c
                     for s, seq in zip(self.instance, seqs)
                     for c, cvar in zip(s, seq)
                 }

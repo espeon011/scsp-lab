@@ -58,9 +58,9 @@ class Model:
 
         return solution
 
-    def objective(self, priorities1d: list[int]) -> int:
+    def objective(self, priorities1d: hexaly.optimizer.HxExternalArgumentValues) -> int:
         priorities2d = self.priorities_1d_to_2d(
-            [priorities1d[i] for i in range(len(priorities1d))]
+            [priorities1d.get_int_value(i) for i in range(len(priorities1d))]
         )
         solution = self.wmm(priorities2d)
         return len(solution)
@@ -129,7 +129,7 @@ class Model:
                 hexaly.optimizer.HxSolutionStatus.OPTIMAL,
                 hexaly.optimizer.HxSolutionStatus.FEASIBLE,
             }:
-                priorities1d_value: list[int] = [p.value for p in priorities1d]
+                priorities1d_value: list[int] = [p.int_value for p in priorities1d]
                 priorities2d_value = self.priorities_1d_to_2d(priorities1d_value)
                 self.solution = self.wmm(priorities2d_value)
 

@@ -5,6 +5,7 @@ WMM_HEXALY の外部関数 (WMM 本体) を Numba で JIT コンパイルした�
 from dataclasses import dataclass
 from functools import cached_property
 
+import hexaly.optimizer
 import numba
 import numpy as np
 
@@ -68,15 +69,18 @@ class Model(wmm_hexaly.Model):
         starts[1:] = np.cumsum(lens)[:-1]
         return codes, starts, lens
 
-    def objective(self, priorities1d: list[int]) -> int:
+    def objective(self, priorities1d: hexaly.optimizer.HxExternalArgumentValues) -> int:
         codes, starts, lens = self.arrays
         n = len(codes)
         weights = np.fromiter(
-            (priorities1d[i] for i in range(n)), dtype=np.int64, count=n
+            (priorities1d.get_int_value(i) for i in range(n)), dtype=np.int64, count=n
         )
         return int(wmm_length(codes, starts, lens, weights, len(self.chars)))
 
     def solve(self, *args, **kwargs) -> str | None:
         # JIT コンパイルを時間制限の外で済ませておく.
-        self.objective([1] * len(self.arrays[0]))
+        codes, starts, lens = self.arrays
+        wmm_length(
+            codes, starts, lens, np.ones(len(codes), dtype=np.int64), len(self.chars)
+        )
         return super().solve(*args, **kwargs)
