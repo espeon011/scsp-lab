@@ -19,7 +19,6 @@ all    = ["scsp-lab[cpsat,highs,scip,choco,hexaly,didp,numba]"]
 [dependency-groups]
 dev = [
     "scsp-lab[all]",
-    "marimo[recommended]>=0.26.1",
     "zensical>=0.1.6",
     "mkdocstrings-python>=2.0.11",
     "polars>=2.2.0",
@@ -29,8 +28,7 @@ dev = [
 requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
-[tool.marimo.runtime]
-pythonpath = ["src"]
-
 [tool.uv.build-backend]
 module-name = "scsp"
+
+[tool.pyrefly]

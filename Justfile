@@ -21,6 +21,10 @@ doc-serve: gen
 smoke *args:
     uv run python scripts/smoke.py {{args}}
 
+# インスタンスを生成する (既存のファイルは上書きしない). 例: just gen-instances --stats
+gen-instances *args:
+    uv run python scripts/generate_instances.py {{args}}
+
 # ベンチマーク. 例: just bench --dry-run
 bench *args:
     uv run python bench/run.py {{args}}

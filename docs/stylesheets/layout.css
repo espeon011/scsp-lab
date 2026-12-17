@@ -1,4 +1,4 @@
 /* 表が多いので本文の最大幅を広げる (既定は 61rem). */
 .md-grid {
-  max-width: 75rem;
+  max-width: 80rem;
 }
