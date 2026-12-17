@@ -65,6 +65,12 @@ class Model:
         solution = self.wmm(priorities2d)
         return len(solution)
 
+    def create_external_function(
+        self, hxmodel: hexaly.optimizer.HxModel
+    ) -> hexaly.optimizer.HxExpression:
+        """目的関数となる外部関数を作る. サブクラスで差し替えられるように分けている."""
+        return hxmodel.create_int_external_function(self.objective)
+
     def solve(
         self,
         time_limit: int | None = 60,
@@ -99,7 +105,7 @@ class Model:
                 for cidx, _ in enumerate(s)
             ]
 
-            func = hxmodel.create_int_external_function(self.objective)
+            func = self.create_external_function(hxmodel)
             func.external_context.lower_bound = 0
             func.external_context.upper_bound = sum(len(s) for s in self.instance)
 
