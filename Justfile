@@ -8,13 +8,14 @@ default:
 gen:
     uv run python scripts/gen_docs.py
 
-# サイトをビルドする
+# 解法ページとベンチマークページを組み立てる
 doc: gen
     uv run zensical build --clean
+    uv run python scripts/gen_bench.py
 
-# サイトをローカルで確認する (http://<ホスト名>:8000)
+# サイトをローカルで確認する (http://<ホスト名>:7000)
 doc-serve: gen
-    uv run zensical serve -a 0.0.0.0:8000 --external-origin http://{{host}}:8000
+    uv run zensical serve -a 0.0.0.0:7000 --external-origin http://{{host}}:7000
 
 # 全モデルの動作確認. 例: just smoke linear1_cpsat --time-limit 30
 smoke *args:

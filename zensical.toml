@@ -9,9 +9,11 @@ site_dir = "site"
 # 数式は MathJax の既定設定で描画する (\( \) と \[ \] を pymdownx.arithmatex が出力する).
 # navigation.instant を使うとページ遷移後に再描画する JS が必要になるので使わない.
 extra_javascript = ["https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"]
+extra_css = ["stylesheets/layout.css"]
 nav = [
   { "ホーム" = "index.md" },
   { "解法一覧" = "models/index.md" },
+  { "ベンチマーク" = "benchmark.md" },
   { "API リファレンス" = "api/index.md" },
 ]
 not_in_nav = "/models/*.md"

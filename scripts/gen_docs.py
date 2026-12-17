@@ -52,7 +52,7 @@ def catalog() -> str:
             "| "
             + " | ".join(
                 [
-                    model_link(name),
+                    model_link(name) + "".join(f"[^{key}]" for key in info.references),
                     info.title,
                     CONSTRUCTION_LABEL[info.construction],
                     ", ".join(SEARCH_LABEL[s] for s in info.search),
@@ -81,6 +81,11 @@ def catalog() -> str:
             ]
             cells.append(" <br> ".join(names))
         lines.append(f"| {search_label} | " + " | ".join(cells) + " |")
+    # モデル名に付けた脚注の本体. 番号は本体を書いた順に振られるので表に出てくる順に並べる.
+    used = dict.fromkeys(
+        key for info in registry.MODELS.values() for key in info.references
+    )
+    lines += [""] + [f"[^{key}]: {registry.REFERENCES[key]}" for key in used]
     return "\n".join(lines) + "\n"
 
 

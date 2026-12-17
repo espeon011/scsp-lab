@@ -69,7 +69,10 @@ MODELS: dict[str, ModelInfo] = {
         "アルファベットアルゴリズム", "other", ("greedy",), references=("barone2001",)
     ),
     "alphabet_reduction": ModelInfo(
-        "アルファベットアルゴリズム + 後処理", "reduction", ("greedy",)
+        "アルファベットアルゴリズム + 後処理",
+        "reduction",
+        ("greedy",),
+        references=("barone2001",),
     ),
     "mm": ModelInfo(
         "Majority Merge", "forward", ("greedy",), references=("jiang1995",)

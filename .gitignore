@@ -16,3 +16,4 @@ cache/
 layouts/
 site/
 docs/models/
+docs/benchmark.md
