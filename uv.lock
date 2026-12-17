@@ -2283,6 +2283,7 @@ scip = [
 dev = [
     { name = "marimo", extra = ["recommended"] },
     { name = "mkdocstrings-python" },
+    { name = "polars" },
     { name = "scsp-lab", extra = ["all"] },
     { name = "zensical" },
 ]
@@ -2298,12 +2299,13 @@ requires-dist = [
     { name = "pyscipopt", marker = "extra == 'scip'", specifier = ">=6.3.0" },
     { name = "scsp-lab", extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp", "numba"], marker = "extra == 'all'" },
 ]
-provides-extras = ["cpsat", "highs", "scip", "choco", "hexaly", "numba", "didp", "all"]
+provides-extras = ["cpsat", "highs", "scip", "choco", "hexaly", "didp", "numba", "all"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "marimo", extras = ["recommended"], specifier = ">=0.26.1" },
     { name = "mkdocstrings-python", specifier = ">=2.0.11" },
+    { name = "polars", specifier = ">=2.2.0" },
     { name = "scsp-lab", extras = ["all"] },
     { name = "zensical", specifier = ">=0.1.6" },
 ]
