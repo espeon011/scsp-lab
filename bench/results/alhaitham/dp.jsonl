@@ -1,0 +1,1 @@
+{"model": "dp", "instance": "uniform_q26n004k015-025.txt", "seed": 0, "time_limit": 60, "threads": 8, "length": 62, "bound": 62.0, "inner_bound": null, "optimal": true, "status": "ok", "time": 0.96, "machine": "alhaitham", "cpu": "AMD Ryzen 5 5500", "python": "3.14.10", "commit": "5299cd3", "solver_version": null, "date": "2026-12-17T05:23:34+09:00"}
