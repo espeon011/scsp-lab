@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from scsp import util  # noqa: E402
+from scsp import util
 
 OUT_DIR = ROOT / "src" / "scsp" / "example"
 NCBI_DIR = Path(__file__).resolve().parent / "ncbi"

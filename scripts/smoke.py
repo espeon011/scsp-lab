@@ -68,7 +68,7 @@ def main() -> None:
                 status = "INFEASIBLE"
             length = len(solution) if solution is not None else None
             results.append((name, status, length, model.best_bound, elapsed))
-        except Exception:
+        except Exception:  # noqa: BLE001 落ちても記録して次のモデルへ進む
             traceback.print_exc()
             results.append((name, "ERROR", None, None, time.monotonic() - start))
 

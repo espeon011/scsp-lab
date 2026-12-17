@@ -38,11 +38,11 @@ if TYPE_CHECKING:
         tsp_hexaly,
         wmm,
         wmm_hexaly,
+        wmm_hexaly_cfunc,
+        wmm_hexaly_cfunc_init,
         wmm_hexaly_init,
         wmm_hexaly_numba,
         wmm_hexaly_numba_init,
-        wmm_hexaly_cfunc,
-        wmm_hexaly_cfunc_init,
     )
 
 __all__ = [
@@ -74,11 +74,11 @@ __all__ = [
     "tsp_hexaly",
     "wmm",
     "wmm_hexaly",
+    "wmm_hexaly_cfunc",
+    "wmm_hexaly_cfunc_init",
     "wmm_hexaly_init",
     "wmm_hexaly_numba",
     "wmm_hexaly_numba_init",
-    "wmm_hexaly_cfunc",
-    "wmm_hexaly_cfunc_init",
 ]
 
 
