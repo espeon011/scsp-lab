@@ -15,7 +15,7 @@ Construction = Literal["forward", "reduction", "other"]
 Search = Literal["greedy", "beam", "exhaustive", "local"]
 """探索法. greedy: 貪欲, beam: ビームサーチ, exhaustive: 全探索, local: 局所探索 (Hexaly)."""
 
-Extra = Literal["cpsat", "highs", "scip", "choco", "hexaly", "didp"]
+Extra = Literal["cpsat", "highs", "scip", "choco", "hexaly", "didp", "numba"]
 
 EXTRA_MODULES: dict[Extra, str] = {
     "cpsat": "ortools",
@@ -24,8 +24,9 @@ EXTRA_MODULES: dict[Extra, str] = {
     "choco": "pychoco",
     "hexaly": "hexaly",
     "didp": "didppy",
+    "numba": "numba",
 }
-"""extra と, それで入る (import 名での) ソルバーパッケージの対応."""
+"""extra と, それで入る (import 名での) パッケージの対応."""
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,13 @@ class ModelInfo:
     True のモデルだけベンチマークを複数 seed で回す."""
     references: tuple[str, ...] = field(default=())
     """`REFERENCES` のキー."""
+    requires: tuple[Extra, ...] = field(default=())
+    """ソルバー以外に必要な extra (例: numba)."""
+
+    @property
+    def extras(self) -> tuple[Extra, ...]:
+        """インストールに必要な extra をすべて並べたもの."""
+        return ((self.extra,) if self.extra else ()) + self.requires
 
 
 MODELS: dict[str, ModelInfo] = {
@@ -176,6 +184,22 @@ MODELS: dict[str, ModelInfo] = {
         "hexaly",
         stochastic=True,
     ),
+    "wmm_hexaly_numba": ModelInfo(
+        "WMM_HEXALY の外部関数を Numba で高速化",
+        "forward",
+        ("local",),
+        "hexaly",
+        stochastic=True,
+        requires=("numba",),
+    ),
+    "wmm_hexaly_numba_init": ModelInfo(
+        "WMM_HEXALY_NUMBA で初期重みを WMM と同じに",
+        "forward",
+        ("local",),
+        "hexaly",
+        stochastic=True,
+        requires=("numba",),
+    ),
     # --- DIDP ---
     "didp": ModelInfo(
         "DIDP (CABS)",
@@ -242,5 +266,7 @@ REFERENCES: dict[str, str] = {
 
 def is_available(name: str) -> bool:
     """モデル `name` に必要なソルバーがインストールされているか."""
-    extra = MODELS[name].extra
-    return extra is None or importlib.util.find_spec(EXTRA_MODULES[extra]) is not None
+    return all(
+        importlib.util.find_spec(EXTRA_MODULES[extra]) is not None
+        for extra in MODELS[name].extras
+    )
