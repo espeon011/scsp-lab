@@ -79,7 +79,7 @@ class Model:
             }:
                 solution = ""
                 cvars_val: list[list[int]] = [
-                    [x.value * len(chars) + chars.index(c) for x, c in zip(cvar, s)]
+                    [x.int_value * len(chars) + chars.index(c) for x, c in zip(cvar, s)]
                     for cvar, s in zip(cvars, self.instance)
                 ]
                 for idx in sorted(set(chain.from_iterable(cvars_val))):
