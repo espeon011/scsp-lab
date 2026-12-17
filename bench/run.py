@@ -141,6 +141,17 @@ def cpu_name() -> str:
     return platform.processor() or "unknown"
 
 
+def memory_gib() -> float | None:
+    """搭載メモリ (GiB). /proc/meminfo の MemTotal から求める."""
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemTotal:"):
+                return round(int(line.split()[1]) / 1024**2, 1)
+    except OSError:
+        pass
+    return None
+
+
 def solver_version(model_name: str) -> str | None:
     extra = registry.MODELS[model_name].extra
     if extra is None:
@@ -255,6 +266,7 @@ def main() -> None:
     meta = {
         "machine": args.machine,
         "cpu": cpu_name(),
+        "memory_gib": memory_gib(),
         "python": platform.python_version(),
         "commit": git_commit(),
     }
