@@ -200,6 +200,22 @@ MODELS: dict[str, ModelInfo] = {
         stochastic=True,
         requires=("numba",),
     ),
+    "wmm_hexaly_cfunc": ModelInfo(
+        "WMM_HEXALY の外部関数を C 関数として登録 (実験的)",
+        "forward",
+        ("local",),
+        "hexaly",
+        stochastic=True,
+        requires=("numba",),
+    ),
+    "wmm_hexaly_cfunc_init": ModelInfo(
+        "WMM_HEXALY_CFUNC で初期重みを WMM と同じに",
+        "forward",
+        ("local",),
+        "hexaly",
+        stochastic=True,
+        requires=("numba",),
+    ),
     # --- DIDP ---
     "didp": ModelInfo(
         "DIDP (CABS)",
