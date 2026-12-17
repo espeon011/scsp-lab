@@ -45,13 +45,13 @@ class ModelReduction:
         ]
 
         for sidx, s in enumerate(self.instance):
-            for cidx, c in enumerate(s):
+            for cidx, _c in enumerate(s):
                 if cidx == 0:
                     continue
                 cpmodel.add(cvars[sidx][cidx - 1] < cvars[sidx][cidx])
 
         for sidx, s in enumerate(self.instance):
-            for cidx, c in enumerate(s):
+            for cidx, _c in enumerate(s):
                 cpmodel.add_element(cvars[sidx][cidx], valids, 1)
 
         cpmodel.minimize(sum(valids))

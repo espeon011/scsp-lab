@@ -28,6 +28,17 @@ EXTRA_MODULES: dict[Extra, str] = {
 }
 """extra と, それで入る (import 名での) パッケージの対応."""
 
+EXTRA_LABELS: dict[Extra, str] = {
+    "cpsat": "CP-SAT",
+    "highs": "HiGHS",
+    "scip": "SCIP",
+    "choco": "Choco",
+    "hexaly": "Hexaly",
+    "didp": "DIDPPy",
+    "numba": "Numba",
+}
+"""extra の表示名 (サイトの表などで使う)."""
+
 
 @dataclass(frozen=True)
 class ModelInfo:

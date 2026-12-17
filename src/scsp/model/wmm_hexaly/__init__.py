@@ -100,9 +100,7 @@ class Model:
             )
 
             priorities1d = [
-                hxmodel.int(1, max_weight)
-                for s in self.instance
-                for cidx, _ in enumerate(s)
+                hxmodel.int(1, max_weight) for s in self.instance for _c in s
             ]
 
             func = self.create_external_function(hxmodel)

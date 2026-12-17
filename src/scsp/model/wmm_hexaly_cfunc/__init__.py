@@ -8,7 +8,9 @@ from dataclasses import dataclass, field
 import hexaly.optimizer
 import numba
 import numpy as np
+import numpy.typing as npt
 from numba import types
+from numba.core.ccallback import CFunc
 
 from .. import wmm_hexaly_numba
 from ..wmm_hexaly_numba import wmm_length
@@ -18,12 +20,12 @@ _NATIVE_SIG = types.int64(types.voidptr, types.voidptr, types.voidptr)
 
 
 def make_native_objective(
-    codes: np.ndarray,
-    starts: np.ndarray,
-    lens: np.ndarray,
+    codes: npt.NDArray[np.int64],
+    starts: npt.NDArray[np.int64],
+    lens: npt.NDArray[np.int64],
     nchars: int,
     get_int: Callable[[int, int], int],
-):
+) -> CFunc:
     """引数の読み出しから WMM までを丸ごと機械語にした C 関数を作る.
 
     get_int は C 関数 `hx_arguments_get_int(引数, 位置)` (の ctypes ラッパー).
@@ -31,7 +33,7 @@ def make_native_objective(
     """
     n = len(codes)
 
-    @numba.cfunc(_NATIVE_SIG, nopython=True)
+    @numba.cfunc(_NATIVE_SIG)
     def native(_optimizer, arguments, _userdata):
         weights = np.empty(n, dtype=np.int64)
         for i in range(n):
@@ -56,6 +58,7 @@ class Model(wmm_hexaly_numba.Model):
         native = make_native_objective(
             codes, starts, lens, len(self.chars), hx._hx_arguments_get_int
         )
+        assert native.address is not None
         native_ptr = hx._hx_int_native_function_type(native.address)
         self._natives.append((native, native_ptr))
 

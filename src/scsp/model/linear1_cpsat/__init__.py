@@ -27,7 +27,7 @@ class Model:
 
         max_len = sum(len(s) for s in self.instance)
         seqs = [
-            [cpmodel.new_int_var(0, max_len - 1, "") for c in s] for s in self.instance
+            [cpmodel.new_int_var(0, max_len - 1, "") for _c in s] for s in self.instance
         ]
 
         for seq in seqs:
@@ -40,8 +40,8 @@ class Model:
             for idx2, (s2, seq2) in enumerate(zip(self.instance, seqs)):
                 if idx1 >= idx2:
                     continue
-                for cidx1, (c1, cvar1) in enumerate(zip(s1, seq1)):
-                    for cidx2, (c2, cvar2) in enumerate(zip(s2, seq2)):
+                for c1, cvar1 in zip(s1, seq1):
+                    for c2, cvar2 in zip(s2, seq2):
                         if c1 != c2:
                             cpmodel.add(cvar1 != cvar2)
 
@@ -65,7 +65,7 @@ class Model:
             solution = ""
             while sol_char_idx <= objval:
                 found = False
-                for idx, (s, seq) in enumerate(zip(self.instance, seqs)):
+                for s, seq in zip(self.instance, seqs):
                     for c_idx, cvar in enumerate(seq):
                         if cpsolver.value(cvar) == sol_char_idx:
                             solution += s[c_idx]

@@ -41,8 +41,8 @@ class Model:
                 if idx1 >= idx2:
                     continue
 
-                for cidx1, (c1, cvar1) in enumerate(zip(s1, seq1)):
-                    for cidx2, (c2, cvar2) in enumerate(zip(s2, seq2)):
+                for c1, cvar1 in zip(s1, seq1):
+                    for c2, cvar2 in zip(s2, seq2):
                         if c1 != c2:
                             lt = scip.addVar(vtype="B")
                             gt = scip.addVar(vtype="B")
@@ -70,7 +70,7 @@ class Model:
             solution = ""
             while sol_char_idx <= objval:
                 found = False
-                for idx, (s, seq) in enumerate(zip(self.instance, seqs)):
+                for s, seq in zip(self.instance, seqs):
                     for c_idx, cvar in enumerate(seq):
                         if round(scip.getVal(cvar)) == sol_char_idx:
                             solution += s[c_idx]

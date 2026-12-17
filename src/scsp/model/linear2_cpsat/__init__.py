@@ -32,7 +32,7 @@ class Model:
 
         # assign[s][c][i]: s 番目の文字列の c 番目の文字が共通超配列の i 番目に対応するか否か.
         assign = [
-            [[cpmodel.new_bool_var("") for _ in range(max_len)] for c in s]
+            [[cpmodel.new_bool_var("") for _ in range(max_len)] for _c in s]
             for s in self.instance
         ]
 
@@ -44,7 +44,7 @@ class Model:
 
         # s 番目の文字列の c 番目の文字は共通超配列のどこか一か所にのみ置かれる.
         for sidx, s in enumerate(self.instance):
-            for cidx, c in enumerate(s):
+            for cidx, _c in enumerate(s):
                 cpmodel.add_exactly_one(assign[sidx][cidx])
 
         # 共通超配列に置くときは同じ文字である必要がある.
@@ -65,7 +65,7 @@ class Model:
             order = [cpmodel.new_int_var(0, max_len - 1, "") for _ in s]
             for cidx, o in enumerate(order):
                 cpmodel.add_map_domain(o, assign[sidx][cidx])
-            for cidx, c in enumerate(s):
+            for cidx, _c in enumerate(s):
                 if cidx == 0:
                     continue
                 cpmodel.add(order[cidx - 1] < order[cidx])

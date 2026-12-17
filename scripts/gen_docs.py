@@ -24,14 +24,6 @@ SEARCH_LABEL = {
     "exhaustive": "全探索",
     "local": "局所探索",
 }
-EXTRA_LABEL = {
-    "cpsat": "CP-SAT",
-    "highs": "HiGHS",
-    "scip": "SCIP",
-    "choco": "Choco",
-    "hexaly": "Hexaly",
-    "didp": "DIDPPy",
-}
 
 
 def model_link(name: str) -> str:
@@ -56,7 +48,7 @@ def catalog() -> str:
                     info.title,
                     CONSTRUCTION_LABEL[info.construction],
                     ", ".join(SEARCH_LABEL[s] for s in info.search),
-                    EXTRA_LABEL[info.extra] if info.extra else "-",
+                    registry.EXTRA_LABELS[info.extra] if info.extra else "-",
                     "✓" if info.exact else "",
                 ]
             )
@@ -104,7 +96,7 @@ def model_page(name: str) -> str:
         "",
         f"- 構成法: {CONSTRUCTION_LABEL[info.construction]}",
         f"- 探索法: {', '.join(SEARCH_LABEL[s] for s in info.search)}",
-        f"- ソルバー: {EXTRA_LABEL[info.extra] if info.extra else 'なし (純 Python)'}",
+        f"- ソルバー: {registry.EXTRA_LABELS[info.extra] if info.extra else 'なし (純 Python)'}",
         f"- 厳密: {'はい' if info.exact else 'いいえ'}",
         f"- 確率的: {'はい' if info.stochastic else 'いいえ'}",
     ]

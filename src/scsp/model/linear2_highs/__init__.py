@@ -30,7 +30,7 @@ class Model:
         highs.setOptionValue("output_flag", log)
 
         # assign[s][c][i]: s 番目の文字列の c 番目の文字が共通超配列の i 番目に対応するか否か
-        assign = [[highs.addBinaries(max_len) for c in s] for s in self.instance]
+        assign = [[highs.addBinaries(max_len) for _c in s] for s in self.instance]
 
         # sseq_char[i][j]: 共通超配列の i 文字目に j 番目の文字がおかれるか否か
         sseq_char = [highs.addBinaries(len(chars)) for _ in range(max_len)]
@@ -59,7 +59,7 @@ class Model:
 
         # 各文字列は必ず超配列に埋め込まれる & 埋め込み順序.
         for sidx, s in enumerate(self.instance):
-            for cidx, c in enumerate(s):
+            for cidx, _c in enumerate(s):
                 highs.addConstr(assign[sidx][cidx].sum() == 1)
                 if cidx == 0:
                     continue
@@ -82,12 +82,11 @@ class Model:
         self.best_bound = info.mip_dual_bound
         primal_status = info.primal_solution_status
         if primal_status == highspy.SolutionStatus.kSolutionStatusFeasible:
-            highssolution = highs.getSolution()
             solution = ""
             for valid, ssqc in zip(sseq_valid, sseq_char):
-                if math.isclose(highssolution.col_value[valid.index], 1):
+                if math.isclose(highs.val(valid), 1):
                     for c, sqc in zip(chars, ssqc):
-                        if math.isclose(highssolution.col_value[sqc.index], 1):
+                        if math.isclose(highs.val(sqc), 1):
                             solution += c
                             break
             self.solution = solution

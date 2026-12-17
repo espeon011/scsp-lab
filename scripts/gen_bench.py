@@ -17,9 +17,7 @@ import polars as pl
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "bench"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-from gen_docs import EXTRA_LABEL
 from run import MAIN_INSTANCES  # ty: ignore # pyrefly: ignore
 
 from scsp import registry
@@ -185,7 +183,8 @@ def conditions(df: pl.DataFrame) -> list[str]:
         f"- Python: {uniq('python')}",
         "- ソルバー: "
         + ", ".join(
-            f"{EXTRA_LABEL[extra]} {'/'.join(vs)}" for extra, vs in versions.iter_rows()
+            f"{registry.EXTRA_LABELS[extra]} {'/'.join(vs)}"
+            for extra, vs in versions.iter_rows()
         ),
         f"- 実行日: {dates.min()} – {dates.max()}",
         f"- コミット: {uniq('commit')}",

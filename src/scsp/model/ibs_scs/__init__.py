@@ -47,7 +47,7 @@ class State:
 
         return False
 
-    def use(self, char: str) -> "State":
+    def use(self, char: str) -> State:
         new_state = copy.deepcopy(self)
         new_state.solution += char
         for idx, (s, pos) in enumerate(zip(self.instance, new_state.positions)):
@@ -55,7 +55,7 @@ class State:
                 new_state.positions[idx] += 1
         return new_state
 
-    def dominate(self, other: "State") -> bool:
+    def dominate(self, other: State) -> bool:
         geq = all(pos1 >= pos2 for pos1, pos2 in zip(self.positions, other.positions))
         neq = any(pos1 != pos2 for pos1, pos2 in zip(self.positions, other.positions))
         return geq and neq

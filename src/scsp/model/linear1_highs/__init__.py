@@ -28,7 +28,7 @@ class Model:
 
         max_len = sum(len(s) for s in self.instance)
         seqs = [
-            [highs.addIntegral(lb=0, ub=max_len - 1) for idx, _ in enumerate(s)]
+            [highs.addIntegral(lb=0, ub=max_len - 1) for _, _ in enumerate(s)]
             for s in self.instance
         ]
 
@@ -43,8 +43,8 @@ class Model:
                 if idx1 >= idx2:
                     continue
 
-                for cidx1, (c1, cvar1) in enumerate(zip(s1, seq1)):
-                    for cidx2, (c2, cvar2) in enumerate(zip(s2, seq2)):
+                for c1, cvar1 in zip(s1, seq1):
+                    for c2, cvar2 in zip(s2, seq2):
                         if c1 != c2:
                             lt = highs.addBinary()
                             gt = highs.addBinary()
@@ -76,7 +76,7 @@ class Model:
             solution = ""
             while sol_char_idx <= objval:
                 found = False
-                for idx, (s, seq) in enumerate(zip(self.instance, seqs)):
+                for s, seq in zip(self.instance, seqs):
                     for c_idx, cvar in enumerate(seq):
                         if math.isclose(
                             highssolution.col_value[cvar.index], sol_char_idx

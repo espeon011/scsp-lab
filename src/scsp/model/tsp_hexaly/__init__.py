@@ -12,7 +12,7 @@ import hexaly.optimizer
 class Model:
     instance: list[str]
     solution: str | None = None
-    best_bound: int = 0
+    best_bound: float = 0.0
 
     @cached_property
     def nodes(self) -> list[tuple[int, int]]:
@@ -23,17 +23,14 @@ class Model:
         ]
 
     def makesol(self, seq: list[int]) -> str:
-        max_sidx = -1
-        current_char: str | None = None
         solution = ""
+        prev: tuple[str, int] | None = None
         for nidx in seq:
             sidx, cidx = self.nodes[nidx]
-            next_char = self.instance[sidx][cidx]
-            if current_char is None or next_char != current_char or sidx <= max_sidx:
-                solution += next_char
-                current_char = next_char
-                max_sidx = -1
-            max_sidx = sidx
+            char = self.instance[sidx][cidx]
+            if prev is None or not (char == prev[0] and prev[1] < sidx):
+                solution += char
+            prev = (char, sidx)
         return solution
 
     def solve(
@@ -64,7 +61,7 @@ class Model:
             seq = hxmodel.list(len(self.nodes))
             hxmodel.constraint(hxmodel.count(seq) == len(self.nodes))
 
-            for sidx, s in enumerate(self.instance):
+            for sidx, _s in enumerate(self.instance):
                 nidx_per_s = sorted(
                     [nidx for nidx, node in enumerate(self.nodes) if node[0] == sidx]
                 )
@@ -102,7 +99,7 @@ class Model:
                 hexaly.optimizer.HxSolutionStatus.OPTIMAL,
                 hexaly.optimizer.HxSolutionStatus.FEASIBLE,
             }:
-                self.solution = self.makesol([x for x in seq.value])
+                self.solution = self.makesol(list(seq.collection_value))
             else:
                 self.solution = None
 

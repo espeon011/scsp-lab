@@ -44,7 +44,7 @@ def main() -> None:
     instance = scsp.example.load(args.instance)
     print(f"instance: {args.instance} ({len(instance)} strings)\n")
 
-    results = []
+    results: list[tuple[str, str, int | None, float | None, float]] = []
     for name in names:
         print(f"=== {name} ===", flush=True)
         if not registry.is_available(name):

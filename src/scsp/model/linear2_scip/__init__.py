@@ -29,7 +29,7 @@ class Model:
 
         # assign[s][c][i]: s 番目の文字列の c 番目の文字が共通超配列の i 番目に対応するか否か
         assign: list[list[list[pyscipopt.Variable]]] = [
-            [[scip.addVar(vtype="B") for _ in range(max_len)] for c in s]
+            [[scip.addVar(vtype="B") for _ in range(max_len)] for _c in s]
             for s in self.instance
         ]
 
@@ -64,7 +64,7 @@ class Model:
 
         # 各文字列は必ず超配列に埋め込まれる & 埋め込み順序.
         for sidx, s in enumerate(self.instance):
-            for cidx, c in enumerate(s):
+            for cidx, _c in enumerate(s):
                 scip.addCons(sum(assign[sidx][cidx]) == 1)
                 if cidx == 0:
                     continue

@@ -8,16 +8,17 @@ from functools import cached_property
 import hexaly.optimizer
 import numba
 import numpy as np
+import numpy.typing as npt
 
 from .. import wmm_hexaly
 
 
 @numba.njit(cache=True, nogil=True)
 def wmm_length(
-    codes: np.ndarray,
-    starts: np.ndarray,
-    lens: np.ndarray,
-    weights: np.ndarray,
+    codes: npt.NDArray[np.int64],
+    starts: npt.NDArray[np.int64],
+    lens: npt.NDArray[np.int64],
+    weights: npt.NDArray[np.int64],
     nchars: int,
 ) -> int:
     """重み付き WMM で構築した共通超配列の長さを返す.
@@ -60,7 +61,9 @@ def wmm_length(
 @dataclass
 class Model(wmm_hexaly.Model):
     @cached_property
-    def arrays(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def arrays(
+        self,
+    ) -> tuple[npt.NDArray[np.int64], npt.NDArray[np.int64], npt.NDArray[np.int64]]:
         """(codes, starts, lens) を返す. 文字コードは self.chars での位置."""
         code_of = {c: i for i, c in enumerate(self.chars)}
         codes = np.array([code_of[c] for s in self.instance for c in s], dtype=np.int64)
