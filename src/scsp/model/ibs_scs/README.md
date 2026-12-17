@@ -25,6 +25,3 @@ IBS_SCS は基本的には残された文字列の先頭の文字の中から 1 
 ヒューリスティック関数値の計算には一様ランダムに生成された文字列に対する性質が用いられるため,
 規則性のある文字列に対する SCS を計算する場合は性能が悪くなるかもしれない.
 
-## 参考
-
-1. Sayyed Rasoul Mousavi, Fateme Bahri, Farzaneh Sadat Tabataba, An enhanced beam search algorithm for the Shortest Common Supersequence Problem, Engineering Applications of Artificial Intelligence, Volume 25, Issue 3, 2012, Pages 457-467, ISSN 0952-1976, https://doi.org/10.1016/j.engappai.2011.08.006.

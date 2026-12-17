@@ -21,6 +21,3 @@ Sum-Height アルゴリズムという手法がある.
 $m = l = 1$ としたとき, つまり $(1, 1)$-LA-SH は Majority Merge と同じ方法である.
 元論文では $(3, 1)$-LA-SH がちょうど良いとされていたのでデフォルトは $m = 3$, $l = 1$ とする.
 
-## 参考
-
-1. Ning, K., Choi, K. P., Leong, H. W., & Zhang, L. (2005). A post-processing method for optimizing synthesis strategy for oligonucleotide microarrays. Nucleic acids research, 33(17), e144. https://doi.org/10.1093/nar/gni147

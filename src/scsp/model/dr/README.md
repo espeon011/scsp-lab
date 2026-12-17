@@ -33,6 +33,3 @@ Reduction プロセスでは Deposition プロセスで作成した共通超配�
 この実装ではタイムリミットが設定できるようにし,
 タイムリミットを超えている場合は更新があった場合でも Reduction プロセスを終了する. 
 
-## 参考
-
-1. Ning, K., Leong, H.W. Towards a better solution to the shortest common supersequence problem: the deposition and reduction algorithm. BMC Bioinformatics 7 (Suppl 4), S12 (2006). https://doi.org/10.1186/1471-2105-7-S4-S12

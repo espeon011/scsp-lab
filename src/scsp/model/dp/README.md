@@ -22,6 +22,3 @@
 - Base Case として left transversal $o = (0, \dots, 0)$ に対する $\lambda(o) = 0$ がある.
 - 次の漸化式が成り立つ: $\lambda(t) = \min \lbrace \lambda(t_K) \ | \ K \in E_t \rbrace + 1$. ただし $t \ne o$.
 
-## 参考
-
-1. Timkovskii, V.G. Complexity of common subsequence and supersequence problems and related problems. Cybern Syst Anal 25, 565–580 (1989). https://doi.org/10.1007/BF01075212
