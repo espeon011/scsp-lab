@@ -93,6 +93,10 @@ class Model:
                         else:
                             new_states.append(new_state)
 
+            # 位置が全て一致する状態は以降の結果も同じなので 1 つだけ残す.
+            # Mayerhofer et al. 2022 の 4 節より追加.
+            new_states = list({tuple(s.positions): s for s in new_states}.values())
+
             # Step 2: Evaluation of candidate solutions
             k = math.ceil(
                 math.log2(len(chars))

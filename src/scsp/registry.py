@@ -98,7 +98,12 @@ MODELS: dict[str, ModelInfo] = {
     "dr": ModelInfo(
         "Deposition and Reduction", "reduction", ("greedy",), references=("ning2006",)
     ),
-    "ibs_scs": ModelInfo("IBS_SCS", "forward", ("beam",), references=("mousavi2012",)),
+    "ibs_scs": ModelInfo(
+        "IBS_SCS",
+        "forward",
+        ("beam",),
+        references=("mousavi2012", "mayerhofer2022"),
+    ),
     "descending": ModelInfo(
         "2 文字列の SCS を長い方から順にマージ", "other", ("greedy",)
     ),
@@ -284,6 +289,7 @@ MODELS: dict[str, ModelInfo] = {
 REFERENCES: dict[str, str] = {
     "jiang1995": "Tao Jiang and Ming Li. 1995. On the Approximation of Shortest Common Supersequences and Longest Common Subsequences. SIAM J. Comput. 24, 5, 1122–1139. https://doi.org/10.1137/S009753979223842X",
     "mousavi2012": "Sayyed Rasoul Mousavi, Fateme Bahri, Farzaneh Sadat Tabataba. 2012. An enhanced beam search algorithm for the Shortest Common Supersequence Problem. Engineering Applications of Artificial Intelligence 25, 3, 457–467. https://doi.org/10.1016/j.engappai.2011.08.006",
+    "mayerhofer2022": "Jonas Mayerhofer, Markus Kirchweger, Marc Huber, Günther Raidl. 2022. A Beam Search for the Shortest Common Supersequence Problem Guided by an Approximate Expected Length Calculation. In Evolutionary Computation in Combinatorial Optimization (EvoCOP 2022), LNCS 13222, 127–142. https://doi.org/10.34726/3442",
     "barone2001": "Paolo Barone, Paola Bonizzoni, Gianluca Della Vedova, and Giancarlo Mauri. 2001. An approximation algorithm for the shortest common supersequence problem: an experimental analysis. In Proceedings of SAC '01, 56–60. https://doi.org/10.1145/372202.372275",
     "branke1998": "Branke, J., Middendorf, M. & Schneider, F. 1998. Improved heuristics and a genetic algorithm for finding short supersequences. OR Spektrum 20, 39–45. https://doi.org/10.1007/BF01545528",
     "timkovskii1989": "Timkovskii, V.G. 1989. Complexity of common subsequence and supersequence problems and related problems. Cybern Syst Anal 25, 565–580. https://doi.org/10.1007/BF01075212",
