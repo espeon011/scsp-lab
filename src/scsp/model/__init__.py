@@ -10,6 +10,7 @@ from ..registry import EXTRA_MODULES
 
 if TYPE_CHECKING:
     from . import (
+        ael,
         alphabet,
         alphabet_reduction,
         automaton_cpsat,
@@ -46,6 +47,7 @@ if TYPE_CHECKING:
     )
 
 __all__ = [
+    "ael",
     "alphabet",
     "alphabet_reduction",
     "automaton_cpsat",

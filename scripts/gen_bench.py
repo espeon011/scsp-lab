@@ -28,6 +28,7 @@ OUT = ROOT / "docs" / "benchmark.md"
 NOTES = [
     "パラメータを持つアルゴリズムは既定値で実行した.",
     "    - `ibs_scs`: $\\beta = 100$, $\\kappa = 7$.",
+    "    - `ael`: $\\beta = 100$, $\\kappa = 7$, $\\gamma = 20$.",
     "    - `la_sh`, `la_sw`: $m = 3$, $l = 1$.",
     "    - `dr`: Deposition, Reduction の両プロセスとも $(3, 1)$-LA-SH.",
 ]

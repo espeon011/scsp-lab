@@ -104,6 +104,12 @@ MODELS: dict[str, ModelInfo] = {
         ("beam",),
         references=("mousavi2012", "mayerhofer2022"),
     ),
+    "ael": ModelInfo(
+        "AEL によるビームサーチ",
+        "forward",
+        ("beam",),
+        references=("mayerhofer2022",),
+    ),
     "descending": ModelInfo(
         "2 文字列の SCS を長い方から順にマージ", "other", ("greedy",)
     ),
